@@ -27,7 +27,7 @@ app.use(helmet());
 
 const corsOptions = {
   origin: [
-    'https://cs10-frontend.vercel.app', 
+    'https://cs-10-sbd-frontend-omega.vercel.app/', 
     'http://localhost:5173'
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
