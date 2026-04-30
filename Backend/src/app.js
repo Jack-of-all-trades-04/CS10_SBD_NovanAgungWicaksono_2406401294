@@ -26,7 +26,10 @@ const authLimiter = rateLimit({
 app.use(helmet());
 
 const corsOptions = {
-  origin: 'http://localhost:5173', 
+  origin: [
+    'https://cs10-frontend.vercel.app', 
+    'http://localhost:5173'
+  ],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true,
   optionsSuccessStatus: 200
