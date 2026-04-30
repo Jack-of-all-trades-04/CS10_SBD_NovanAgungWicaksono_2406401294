@@ -8,20 +8,15 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
     const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-  
+
     try {
-      const response = await axios.post(`${API_URL}/auth/login`, credentials);
+      const response = await axios.post(`${API_URL}/user/register`, form);
       
-      const { token, user } = response.data.payload;
-      localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user));
-      
-      alert("Login Berhasil!");
-      window.location.href = '/calculator';
+      alert("Registrasi Berhasil! Silakan Login.");
+      window.location.href = '/login';
     } catch (err) {
-      alert(err.response?.data?.message || "Login failed");
+      alert(err.response?.data?.message || "Registration failed");
     }
   };
 
