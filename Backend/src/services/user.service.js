@@ -74,8 +74,9 @@ class UserService {
   }
 
   static async getUserByEmail(email) {
-    return await User.findByEmail({ where: { email } }); 
+    return await User.findByEmail(email); 
   }
+  
 }
 
 module.exports = UserService;
