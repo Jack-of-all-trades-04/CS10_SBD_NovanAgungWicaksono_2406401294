@@ -13,7 +13,7 @@ const app = express();
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 5,
+  max: 100,
   message: {
     success: false,
     message: "Too many attempts from this IP, please try again after 15 minutes",
@@ -28,8 +28,7 @@ app.use(helmet());
 const corsOptions = {
   origin: [
     'https://cs-10-sbd-frontend-omega.vercel.app',
-    'https://cs-10-sbd-frontend-omega.vercel.app/',
-    'https://cs-10-sbd-frontend-jack-of-all-trades-04s-projects.vercel.app/',
+    'https://cs-10-sbd-frontend-jack-of-all-trades-04s-projects.vercel.app',
     'http://localhost:5173'
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
